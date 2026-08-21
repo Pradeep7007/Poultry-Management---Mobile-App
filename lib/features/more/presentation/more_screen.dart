@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_colors.dart';
 
@@ -13,21 +14,21 @@ class MoreScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(AppTheme.spacingM),
         children: [
-          _buildListTile(context, Icons.medical_services, 'Medicine', customColors.medicine, customColors.medicineContainer),
-          _buildListTile(context, Icons.vaccines, 'Vaccines', customColors.vaccine, customColors.vaccineContainer),
-          _buildListTile(context, Icons.people, 'Workers', customColors.workers, customColors.workersContainer),
-          _buildListTile(context, Icons.assignment, 'Work Assignments', customColors.work, customColors.workContainer),
-          _buildListTile(context, Icons.work, 'Daily Work', customColors.work, customColors.workContainer),
-          _buildListTile(context, Icons.attach_money, 'Salary', customColors.salary, customColors.salaryContainer),
-          _buildListTile(context, Icons.bar_chart, 'Reports', customColors.reports, customColors.reportsContainer),
+          _buildListTile(context, Icons.medical_services, 'Medicine', customColors.medicine, customColors.medicineContainer, null),
+          _buildListTile(context, Icons.vaccines, 'Vaccines', customColors.vaccine, customColors.vaccineContainer, null),
+          _buildListTile(context, Icons.people, 'Workers', customColors.workers, customColors.workersContainer, null),
+          _buildListTile(context, Icons.assignment, 'Work Assignments', customColors.work, customColors.workContainer, null),
+          _buildListTile(context, Icons.work, 'Daily Work', customColors.work, customColors.workContainer, null),
+          _buildListTile(context, Icons.attach_money, 'Salary', customColors.salary, customColors.salaryContainer, null),
+          _buildListTile(context, Icons.bar_chart, 'Reports', customColors.reports, customColors.reportsContainer, () => context.go('/more/reports')),
           const Divider(height: AppTheme.spacingXl),
-          _buildListTile(context, Icons.settings, 'Settings', Theme.of(context).colorScheme.onSurfaceVariant, Theme.of(context).colorScheme.surfaceContainerHighest),
+          _buildListTile(context, Icons.settings, 'Settings', Theme.of(context).colorScheme.onSurfaceVariant, Theme.of(context).colorScheme.surfaceContainerHighest, null),
         ],
       ),
     );
   }
 
-  Widget _buildListTile(BuildContext context, IconData icon, String title, Color iconColor, Color bgColor) {
+  Widget _buildListTile(BuildContext context, IconData icon, String title, Color iconColor, Color bgColor, VoidCallback? onTap) {
     return Card(
       margin: const EdgeInsets.only(bottom: AppTheme.spacingS),
       child: ListTile(
@@ -44,9 +45,7 @@ class MoreScreen extends StatelessWidget {
           style: const TextStyle(fontWeight: FontWeight.w600),
         ),
         trailing: const Icon(Icons.chevron_right),
-        onTap: () {
-          // Navigate to respective feature
-        },
+        onTap: onTap,
       ),
     );
   }

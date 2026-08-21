@@ -15,53 +15,71 @@ class AppTheme {
   static const double borderRadiusM = 12.0;
   static const double borderRadiusL = 16.0;
 
+  static TextStyle statLabelStyle(BuildContext context) {
+    return Theme.of(context).textTheme.titleMedium!.copyWith(
+      fontWeight: FontWeight.w700,
+      color: Theme.of(context).colorScheme.primary, // Distinct color for labels
+      fontSize: 15.0,
+      letterSpacing: 0.3,
+    );
+  }
+
+  static TextStyle statValueStyle(BuildContext context) {
+    return Theme.of(context).textTheme.headlineSmall!.copyWith(
+      fontWeight: FontWeight.w900,
+      color: Theme.of(context).colorScheme.onSurface, // High contrast for values
+      fontSize: 26.0,
+      height: 1.2,
+    );
+  }
+
   static ThemeData get lightTheme {
     final colorScheme = const ColorScheme.light(
-      primary: Color(0xFF2E7D32),
+      primary: Color(0xFF4F46E5), // Indigo 600
       onPrimary: Color(0xFFFFFFFF),
-      primaryContainer: Color(0xFFE8F5E9),
-      onPrimaryContainer: Color(0xFF1B5E20),
-      secondary: Color(0xFFF9A825),
+      primaryContainer: Color(0xFFE0E7FF), // Indigo 100
+      onPrimaryContainer: Color(0xFF312E81), // Indigo 900
+      secondary: Color(0xFFF97316), // Orange 500
       onSecondary: Color(0xFFFFFFFF),
-      secondaryContainer: Color(0xFFFFF8E1),
-      onSecondaryContainer: Color(0xFFF9A825), // Or a darker amber
-      error: Color(0xFFC62828),
+      secondaryContainer: Color(0xFFFFEDD5), // Orange 100
+      onSecondaryContainer: Color(0xFF9A3412), // Orange 800
+      error: Color(0xFFEF4444),
       onError: Color(0xFFFFFFFF),
       surface: Color(0xFFFFFFFF),
-      onSurface: Color(0xFF1B1F1C),
-      onSurfaceVariant: Color(0xFF4B5563),
+      onSurface: Color(0xFF0F172A), // Slate 900
+      onSurfaceVariant: Color(0xFF475569), // Slate 600
     );
 
     return _buildTheme(
       colorScheme,
       lightAppColors,
-      const Color(0xFFF7F9F6), // Scaffold background
-      const Color(0xFFD9E0DA), // Border color
+      const Color(0xFFF8FAFC), // Slate 50 scaffold background
+      const Color(0xFFE2E8F0), // Slate 200 border color
     );
   }
 
   static ThemeData get darkTheme {
     final colorScheme = const ColorScheme.dark(
-      primary: Color(0xFF66BB6A),
-      onPrimary: Color(0xFF101512),
-      primaryContainer: Color(0xFF18351F),
-      onPrimaryContainer: Color(0xFF66BB6A),
-      secondary: Color(0xFFFFD54F),
-      onSecondary: Color(0xFF101512),
-      secondaryContainer: Color(0xFF3A3016),
-      onSecondaryContainer: Color(0xFFFFD54F),
-      error: Color(0xFFEF5350),
-      onError: Color(0xFF101512),
-      surface: Color(0xFF18201B),
-      onSurface: Color(0xFFF1F5F2),
-      onSurfaceVariant: Color(0xFFC5CEC7),
+      primary: Color(0xFF818CF8), // Indigo 400
+      onPrimary: Color(0xFF0F172A),
+      primaryContainer: Color(0xFF3730A3), // Indigo 800
+      onPrimaryContainer: Color(0xFFE0E7FF),
+      secondary: Color(0xFFFB923C), // Orange 400
+      onSecondary: Color(0xFF0F172A),
+      secondaryContainer: Color(0xFF9A3412), // Orange 800
+      onSecondaryContainer: Color(0xFFFFEDD5),
+      error: Color(0xFFF87171),
+      onError: Color(0xFF0F172A),
+      surface: Color(0xFF1E293B), // Slate 800
+      onSurface: Color(0xFFF8FAFC), // Slate 50
+      onSurfaceVariant: Color(0xFF94A3B8), // Slate 400
     );
 
     return _buildTheme(
       colorScheme,
       darkAppColors,
-      const Color(0xFF101512), // Scaffold background
-      const Color(0xFF354038), // Border color
+      const Color(0xFF0F172A), // Slate 900 scaffold background
+      const Color(0xFF334155), // Slate 700 border color
     );
   }
 

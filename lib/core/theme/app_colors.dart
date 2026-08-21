@@ -153,62 +153,62 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
 
 // Light Theme Extension
 const lightAppColors = AppColorsExtension(
-  success: Color(0xFF2E7D32),
-  warning: Color(0xFFEF8C00),
-  info: Color(0xFF1565C0),
-  mutedText: Color(0xFF6B7280),
-  inputFill: Color(0xFFF1F4F2),
-  borderColor: Color(0xFFD9E0DA),
-  elevatedSurface: Color(0xFFFFFFFF), // Same as surface in light mode usually, or slightly different
+  success: Color(0xFF10B981), // Emerald 500
+  warning: Color(0xFFF59E0B), // Amber 500
+  info: Color(0xFF3B82F6), // Blue 500
+  mutedText: Color(0xFF64748B), // Slate 500
+  inputFill: Color(0xFFF1F5F9), // Slate 100
+  borderColor: Color(0xFFE2E8F0), // Slate 200
+  elevatedSurface: Color(0xFFFFFFFF),
   
-  feed: Color(0xFF8D6E63),
-  feedContainer: Color(0xFFEFEBE9),
-  medicine: Color(0xFF1565C0),
-  medicineContainer: Color(0xFFE3F2FD),
-  vaccine: Color(0xFF6A1B9A),
-  vaccineContainer: Color(0xFFF3E5F5),
-  workers: Color(0xFF0277BD),
-  workersContainer: Color(0xFFE1F5FE),
-  work: Color(0xFF00796B),
-  workContainer: Color(0xFFE0F2F1),
-  salary: Color(0xFF3949AB),
-  salaryContainer: Color(0xFFE8EAF6),
-  reports: Color(0xFF455A64),
-  reportsContainer: Color(0xFFECEFF1),
+  feed: Color(0xFFD97706), // Amber 600
+  feedContainer: Color(0xFFFEF3C7), // Amber 100
+  medicine: Color(0xFF2563EB), // Blue 600
+  medicineContainer: Color(0xFFDBEAFE), // Blue 100
+  vaccine: Color(0xFF7C3AED), // Violet 600
+  vaccineContainer: Color(0xFFEDE9FE), // Violet 100
+  workers: Color(0xFF0D9488), // Teal 600
+  workersContainer: Color(0xFFCCFBF1), // Teal 100
+  work: Color(0xFF059669), // Emerald 600
+  workContainer: Color(0xFFD1FAE5), // Emerald 100
+  salary: Color(0xFF4F46E5), // Indigo 600
+  salaryContainer: Color(0xFFE0E7FF), // Indigo 100
+  reports: Color(0xFF475569), // Slate 600
+  reportsContainer: Color(0xFFF1F5F9), // Slate 100
   
-  batches: Color(0xFF2E7D32),
-  batchesContainer: Color(0xFFE8F5E9),
-  eggs: Color(0xFFF9A825),
-  eggsContainer: Color(0xFFFFF8E1),
+  batches: Color(0xFF4F46E5), // Indigo 600
+  batchesContainer: Color(0xFFE0E7FF), // Indigo 100
+  eggs: Color(0xFFF97316), // Orange 500
+  eggsContainer: Color(0xFFFFEDD5), // Orange 100
 );
 
 // Dark Theme Extension
 const darkAppColors = AppColorsExtension(
-  success: Color(0xFF66BB6A),
-  warning: Color(0xFFFFB74D),
-  info: Color(0xFF64B5F6),
-  mutedText: Color(0xFF9AA69E),
-  inputFill: Color(0xFF202922),
-  borderColor: Color(0xFF354038),
-  elevatedSurface: Color(0xFF202A23),
+  success: Color(0xFF34D399), // Emerald 400
+  warning: Color(0xFFFBBF24), // Amber 400
+  info: Color(0xFF60A5FA), // Blue 400
+  mutedText: Color(0xFF94A3B8), // Slate 400
+  inputFill: Color(0xFF1E293B), // Slate 800
+  borderColor: Color(0xFF334155), // Slate 700
+  elevatedSurface: Color(0xFF1E293B),
   
-  feed: Color(0xFFBCAAA4),
-  feedContainer: Color(0xFF342925),
-  medicine: Color(0xFF64B5F6),
-  medicineContainer: Color(0xFF172F46),
-  vaccine: Color(0xFFCE93D8),
-  vaccineContainer: Color(0xFF32183D),
-  workers: Color(0xFF4FC3F7),
-  workersContainer: Color(0xFF153746),
-  work: Color(0xFF4DB6AC),
-  workContainer: Color(0xFF143A37),
-  salary: Color(0xFF9FA8DA),
-  salaryContainer: Color(0xFF202747),
-  reports: Color(0xFF90A4AE),
-  reportsContainer: Color(0xFF252D30),
+  feed: Color(0xFFFBBF24), // Amber 400
+  feedContainer: Color(0xFF78350F), // Amber 900
+  medicine: Color(0xFF60A5FA), // Blue 400
+  medicineContainer: Color(0xFF1E3A8A), // Blue 900
+  vaccine: Color(0xFFA78BFA), // Violet 400
+  vaccineContainer: Color(0xFF4C1D95), // Violet 900
+  workers: Color(0xFF2DD4BF), // Teal 400
+  workersContainer: Color(0xFF134E4A), // Teal 900
+  work: Color(0xFF34D399), // Emerald 400
+  workContainer: Color(0xFF064E3B), // Emerald 900
+  salary: Color(0xFF818CF8), // Indigo 400
+  salaryContainer: Color(0xFF312E81), // Indigo 900
+  reports: Color(0xFF94A3B8), // Slate 400
+  reportsContainer: Color(0xFF0F172A), // Slate 900
   
-  batches: Color(0xFF66BB6A),
-  batchesContainer: Color(0xFF18351F),
-  eggs: Color(0xFFFFD54F),
-  eggsContainer: Color(0xFF3A3016),
+  batches: Color(0xFF818CF8), // Indigo 400
+  batchesContainer: Color(0xFF312E81), // Indigo 900
+  eggs: Color(0xFFFB923C), // Orange 400
+  eggsContainer: Color(0xFF7C2D12), // Orange 900
 );

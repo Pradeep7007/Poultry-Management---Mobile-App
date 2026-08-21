@@ -13,6 +13,7 @@ import '../features/eggs/presentation/eggs_screen.dart';
 import '../features/feed/presentation/feed_screen.dart';
 import '../features/hens/presentation/hens_screen.dart';
 import '../features/more/presentation/more_screen.dart';
+import '../features/reports/presentation/reports_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   final authState = ref.watch(authNotifierProvider);
@@ -97,6 +98,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/more',
                 builder: (context, state) => const MoreScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'reports',
+                    builder: (context, state) => const ReportsScreen(),
+                  ),
+                ],
               ),
             ],
           ),

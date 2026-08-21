@@ -7,7 +7,7 @@ class ApiClient {
   final LocalStorage localStorage;
 
   ApiClient(this.dio, this.localStorage) {
-    dio.options.baseUrl = 'https://api.example.com'; // Placeholder API
+    dio.options.baseUrl = 'http://localhost:5000/api'; // Connect to MERN backend
     dio.options.connectTimeout = const Duration(seconds: 10);
     dio.options.receiveTimeout = const Duration(seconds: 10);
 

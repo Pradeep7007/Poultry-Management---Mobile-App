@@ -1,0 +1,167 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
+import '../../../core/theme/app_theme.dart';
+import '../application/hen_provider.dart';
+import '../domain/hen_model.dart';
+import '../../batches/application/batch_provider.dart';
+
+class AddEditHenScreen extends ConsumerStatefulWidget {
+  final HenDeath? entry;
+
+  const AddEditHenScreen({super.key, this.entry});
+
+  @override
+  ConsumerState<AddEditHenScreen> createState() => _AddEditHenScreenState();
+}
+
+class _AddEditHenScreenState extends ConsumerState<AddEditHenScreen> {
+  final _formKey = GlobalKey<FormState>();
+  String? _selectedBatchName;
+  late TextEditingController _deadController;
+  DateTime _date = DateTime.now();
+  bool _isLoading = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedBatchName = widget.entry?.batchName;
+    _deadController = TextEditingController(text: widget.entry?.deadToday.toString() ?? '');
+    if (widget.entry != null) {
+      _date = widget.entry!.date;
+    }
+  }
+
+  @override
+  void dispose() {
+    _deadController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickDate() async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _date,
+      firstDate: DateTime(2000),
+      lastDate: DateTime(2101),
+    );
+    if (picked != null && picked != _date) {
+      setState(() {
+        _date = picked;
+      });
+    }
+  }
+
+  Future<void> _submit() async {
+    if (!_formKey.currentState!.validate()) return;
+    if (_selectedBatchName == null) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please select a batch')));
+      return;
+    }
+
+    setState(() => _isLoading = true);
+
+    final newEntry = HenDeath(
+      id: widget.entry?.id ?? '', // ID generated in backend
+      batchName: _selectedBatchName!,
+      date: _date,
+      deadToday: int.parse(_deadController.text.trim()),
+      enteredBy: 'Admin',
+    );
+
+    try {
+      if (widget.entry == null) {
+        await ref.read(henNotifierProvider.notifier).addHenDeath(newEntry);
+      } else {
+        await ref.read(henNotifierProvider.notifier).updateHenDeath(newEntry);
+      }
+      
+      if (mounted) {
+        Navigator.pop(context);
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(widget.entry == null ? 'Mortality recorded' : 'Mortality updated')),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isEditing = widget.entry != null;
+    final batchesState = ref.watch(batchNotifierProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(isEditing ? 'Edit Mortality Record' : 'Record Mortality'),
+        backgroundColor: Colors.red.shade400,
+        foregroundColor: Colors.white,
+      ),
+      body: _isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : SingleChildScrollView(
+              padding: const EdgeInsets.all(AppTheme.spacingM),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    batchesState.when(
+                      data: (batches) {
+                        final activeBatches = batches.where((b) => b.status == 'Active').toList();
+                        if (activeBatches.isEmpty && !isEditing) {
+                           return const Text('No active batches found. Please create a batch first.', style: TextStyle(color: Colors.red));
+                        }
+                        
+                        if (isEditing && !activeBatches.any((b) => b.name == _selectedBatchName)) {
+                          _selectedBatchName = null; 
+                        }
+
+                        return DropdownButtonFormField<String>(
+                          value: _selectedBatchName,
+                          decoration: const InputDecoration(labelText: 'Select Batch *'),
+                          items: activeBatches.map((b) => DropdownMenuItem(value: b.name, child: Text(b.name))).toList(),
+                          onChanged: (val) => setState(() => _selectedBatchName = val),
+                          validator: (val) => val == null ? 'Required' : null,
+                        );
+                      },
+                      loading: () => const CircularProgressIndicator(),
+                      error: (err, _) => Text('Error loading batches: $err'),
+                    ),
+                    const SizedBox(height: AppTheme.spacingM),
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Entry Date'),
+                      subtitle: Text(DateFormat.yMMMd().format(_date)),
+                      trailing: const Icon(Icons.calendar_today),
+                      onTap: _pickDate,
+                    ),
+                    const SizedBox(height: AppTheme.spacingM),
+                    TextFormField(
+                      controller: _deadController,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(labelText: 'Dead Hens *'),
+                      validator: (val) {
+                        if (val == null || val.isEmpty) return 'Required';
+                        if (int.tryParse(val) == null || int.parse(val) < 0) return 'Must be a valid positive number';
+                        return null;
+                      },
+                    ),
+                    const SizedBox(height: AppTheme.spacingXl),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(backgroundColor: Colors.red.shade400, foregroundColor: Colors.white),
+                      onPressed: _submit,
+                      child: Text(isEditing ? 'Update Record' : 'Save Record'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+    );
+  }
+}
