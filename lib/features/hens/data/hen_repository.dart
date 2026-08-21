@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_client.dart';
 import '../domain/hen_model.dart';
@@ -14,7 +13,7 @@ class HenRepository {
       final data = response.data as List;
       return data.map((json) => HenDeath.fromJson(json)).toList();
     } catch (e) {
-      throw Exception('Failed to load mortality records: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to load mortality records from database'));
     }
   }
 
@@ -24,13 +23,9 @@ class HenRepository {
         '/hens',
         data: entry.toJson(),
       );
-      // Backend returns { message, data: { ... }, ... }
       return HenDeath.fromJson(response.data['data'] ?? response.data);
     } catch (e) {
-      if (e is DioException && e.response != null) {
-         throw Exception(e.response?.data['message'] ?? 'Failed to log mortality');
-      }
-      throw Exception('Failed to log mortality: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to log mortality'));
     }
   }
 
@@ -40,12 +35,9 @@ class HenRepository {
         '/hens/${entry.id}',
         data: entry.toJson(),
       );
-      return HenDeath.fromJson(response.data);
+      return HenDeath.fromJson(response.data['data'] ?? response.data);
     } catch (e) {
-      if (e is DioException && e.response != null) {
-         throw Exception(e.response?.data['message'] ?? 'Failed to update mortality');
-      }
-      throw Exception('Failed to update mortality: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to update mortality'));
     }
   }
 
@@ -53,10 +45,7 @@ class HenRepository {
     try {
       await apiClient.dio.delete('/hens/$id');
     } catch (e) {
-      if (e is DioException && e.response != null) {
-         throw Exception(e.response?.data['message'] ?? 'Failed to delete mortality');
-      }
-      throw Exception('Failed to delete mortality: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to delete mortality'));
     }
   }
 }

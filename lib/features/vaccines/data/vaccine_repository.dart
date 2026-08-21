@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_client.dart';
 import '../domain/vaccine_model.dart';
@@ -14,8 +13,7 @@ class VaccineRepository {
       final data = response.data as List;
       return data.map((json) => MedicineEntry.fromJson(json)).toList();
     } catch (e) {
-      // Return empty list if endpoint not yet fully functional instead of breaking dashboard
-      return [];
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to load vaccine records'));
     }
   }
 }

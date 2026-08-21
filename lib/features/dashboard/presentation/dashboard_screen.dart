@@ -34,19 +34,29 @@ class DashboardScreen extends ConsumerWidget {
   }
 
   Widget _buildError(BuildContext context, WidgetRef ref, Object error) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          const Icon(Icons.error_outline, size: 48, color: Colors.red),
-          const SizedBox(height: AppTheme.spacingM),
-          Text('Error loading dashboard: $error'),
-          const SizedBox(height: AppTheme.spacingM),
-          ElevatedButton(
-            onPressed: () => ref.read(dashboardNotifierProvider.notifier).refresh(),
-            child: const Text('Retry'),
-          ),
-        ],
+    return SingleChildScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      child: Container(
+        alignment: Alignment.center,
+        padding: const EdgeInsets.all(AppTheme.spacingL),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error_outline, size: 48, color: Colors.red),
+            const SizedBox(height: AppTheme.spacingM),
+            Text(
+              'Error loading dashboard: $error',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.red),
+            ),
+            const SizedBox(height: AppTheme.spacingM),
+            ElevatedButton.icon(
+              onPressed: () => ref.read(dashboardNotifierProvider.notifier).refresh(),
+              icon: const Icon(Icons.refresh),
+              label: const Text('Retry'),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -73,6 +83,8 @@ class DashboardScreen extends ConsumerWidget {
             _buildFeedChart(context, data.feedTrends),
             const SizedBox(height: AppTheme.spacingL),
             _buildHenPopulation(context, data.populationOverview),
+            const SizedBox(height: AppTheme.spacingL),
+            _buildRecentActivities(context, data.recentActivities),
             const SizedBox(height: AppTheme.spacingXl),
           ],
         ),

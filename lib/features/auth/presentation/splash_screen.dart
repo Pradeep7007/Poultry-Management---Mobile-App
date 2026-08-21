@@ -16,7 +16,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    Future.delayed(const Duration(seconds: 2), () {
+    Future.delayed(const Duration(seconds: 1), () {
+      if (!mounted) return;
       final authState = ref.read(authNotifierProvider);
       authState.maybeWhen(
         authenticated: (_) => context.go('/dashboard'),

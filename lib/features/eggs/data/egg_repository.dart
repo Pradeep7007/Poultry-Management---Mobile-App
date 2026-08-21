@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_client.dart';
 import '../domain/egg_model.dart';
@@ -14,7 +13,7 @@ class EggRepository {
       final data = response.data as List;
       return data.map((json) => EggEntry.fromJson(json)).toList();
     } catch (e) {
-      throw Exception('Failed to load egg entries: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to load egg entries from database'));
     }
   }
 
@@ -24,12 +23,9 @@ class EggRepository {
         '/eggs',
         data: entry.toJson(),
       );
-      return EggEntry.fromJson(response.data['data']);
+      return EggEntry.fromJson(response.data['data'] ?? response.data);
     } catch (e) {
-      if (e is DioException && e.response != null) {
-         throw Exception(e.response?.data['message'] ?? 'Failed to add egg entry');
-      }
-      throw Exception('Failed to add egg entry: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to add egg entry'));
     }
   }
 
@@ -39,13 +35,9 @@ class EggRepository {
         '/eggs/${entry.id}',
         data: entry.toJson(),
       );
-      // The backend update returns the updated entry directly, not under 'data' key
-      return EggEntry.fromJson(response.data);
+      return EggEntry.fromJson(response.data['data'] ?? response.data);
     } catch (e) {
-      if (e is DioException && e.response != null) {
-         throw Exception(e.response?.data['message'] ?? 'Failed to update egg entry');
-      }
-      throw Exception('Failed to update egg entry: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to update egg entry'));
     }
   }
 
@@ -53,10 +45,7 @@ class EggRepository {
     try {
       await apiClient.dio.delete('/eggs/$id');
     } catch (e) {
-      if (e is DioException && e.response != null) {
-         throw Exception(e.response?.data['message'] ?? 'Failed to delete egg entry');
-      }
-      throw Exception('Failed to delete egg entry: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to delete egg entry'));
     }
   }
 }

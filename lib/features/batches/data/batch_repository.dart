@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_client.dart';
 import '../domain/batch_model.dart';
@@ -14,7 +13,7 @@ class BatchRepository {
       final data = response.data as List;
       return data.map((json) => Batch.fromJson(json)).toList();
     } catch (e) {
-      throw Exception('Failed to load batches: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to load batches from database'));
     }
   }
 
@@ -24,10 +23,9 @@ class BatchRepository {
         '/batches',
         data: batch.toJson(),
       );
-      // Backend returns { message, data: { ... } }
-      return Batch.fromJson(response.data['data']);
+      return Batch.fromJson(response.data['data'] ?? response.data);
     } catch (e) {
-      throw Exception('Failed to add batch: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to add batch'));
     }
   }
 
@@ -37,9 +35,9 @@ class BatchRepository {
         '/batches/${batch.id}',
         data: batch.toJson(),
       );
-      return Batch.fromJson(response.data['data']);
+      return Batch.fromJson(response.data['data'] ?? response.data);
     } catch (e) {
-      throw Exception('Failed to update batch: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to update batch'));
     }
   }
 
@@ -47,7 +45,7 @@ class BatchRepository {
     try {
       await apiClient.dio.delete('/batches/$id');
     } catch (e) {
-      throw Exception('Failed to delete batch: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to delete batch'));
     }
   }
 }

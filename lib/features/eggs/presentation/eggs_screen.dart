@@ -44,18 +44,29 @@ class _EggsScreenState extends ConsumerState<EggsScreen> {
         child: eggsState.when(
           data: (entries) => _buildContent(entries),
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (error, _) => Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                const Icon(Icons.error_outline, color: Colors.red, size: 48),
-                const SizedBox(height: AppTheme.spacingM),
-                Text('Error: $error'),
-                TextButton(
-                  onPressed: () => ref.read(eggNotifierProvider.notifier).refresh(),
-                  child: const Text('Retry'),
-                ),
-              ],
+          error: (error, _) => SingleChildScrollView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Container(
+              alignment: Alignment.center,
+              padding: const EdgeInsets.all(AppTheme.spacingL),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.error_outline, color: Colors.red, size: 48),
+                  const SizedBox(height: AppTheme.spacingM),
+                  Text(
+                    'Error: $error',
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.red),
+                  ),
+                  const SizedBox(height: AppTheme.spacingM),
+                  ElevatedButton.icon(
+                    onPressed: () => ref.read(eggNotifierProvider.notifier).refresh(),
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('Retry'),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

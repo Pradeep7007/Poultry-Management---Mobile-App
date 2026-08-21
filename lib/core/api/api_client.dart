@@ -7,9 +7,9 @@ class ApiClient {
   final LocalStorage localStorage;
 
   ApiClient(this.dio, this.localStorage) {
-    dio.options.baseUrl = 'http://localhost:5000/api'; // Connect to MERN backend
-    dio.options.connectTimeout = const Duration(seconds: 10);
-    dio.options.receiveTimeout = const Duration(seconds: 10);
+    dio.options.baseUrl = 'http://127.0.0.1:5000/api'; // IPv4 localhost endpoint
+    dio.options.connectTimeout = const Duration(seconds: 4);
+    dio.options.receiveTimeout = const Duration(seconds: 4);
 
     dio.interceptors.add(
       InterceptorsWrapper(
@@ -22,13 +22,29 @@ class ApiClient {
         },
         onError: (DioException e, handler) async {
           if (e.response?.statusCode == 401) {
-            // Handle unauthorized error, e.g., clear token and redirect to login
             await localStorage.removeToken();
           }
           return handler.next(e);
         },
       ),
     );
+  }
+
+  static String formatErrorMessage(dynamic e, String defaultAction) {
+    if (e is DioException) {
+      if (e.type == DioExceptionType.connectionError ||
+          e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.sendTimeout ||
+          e.type == DioExceptionType.receiveTimeout ||
+          (e.message != null && e.message!.contains('XMLHttpRequest'))) {
+        return 'Network Connection Error: Cannot connect to backend at http://127.0.0.1:5000. Please verify the Node server is running.';
+      }
+      if (e.response?.data != null && e.response?.data is Map && e.response?.data['message'] != null) {
+        return e.response?.data['message'].toString() ?? defaultAction;
+      }
+      return e.message ?? defaultAction;
+    }
+    return e.toString().replaceAll('Exception: ', '');
   }
 }
 

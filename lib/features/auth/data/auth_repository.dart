@@ -12,7 +12,7 @@ class AuthRepository {
   Future<String> login(String username, String password) async {
     try {
       // Mock API call delay
-      await Future.delayed(const Duration(seconds: 2));
+      await Future.delayed(const Duration(milliseconds: 300));
 
       if (username == 'admin' && password == 'admin123') {
         const token = 'mock_jwt_token_12345';

@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_client.dart';
 import '../domain/feed_model.dart';
@@ -14,7 +13,7 @@ class FeedRepository {
       final data = response.data as List;
       return data.map((json) => FeedEntry.fromJson(json)).toList();
     } catch (e) {
-      throw Exception('Failed to load feed entries: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to load feed entries from database'));
     }
   }
 
@@ -24,12 +23,9 @@ class FeedRepository {
         '/feed',
         data: entry.toJson(),
       );
-      return FeedEntry.fromJson(response.data['data']);
+      return FeedEntry.fromJson(response.data['data'] ?? response.data);
     } catch (e) {
-      if (e is DioException && e.response != null) {
-         throw Exception(e.response?.data['message'] ?? 'Failed to add feed entry');
-      }
-      throw Exception('Failed to add feed entry: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to add feed entry'));
     }
   }
 
@@ -39,12 +35,9 @@ class FeedRepository {
         '/feed/${entry.id}',
         data: entry.toJson(),
       );
-      return FeedEntry.fromJson(response.data);
+      return FeedEntry.fromJson(response.data['data'] ?? response.data);
     } catch (e) {
-      if (e is DioException && e.response != null) {
-         throw Exception(e.response?.data['message'] ?? 'Failed to update feed entry');
-      }
-      throw Exception('Failed to update feed entry: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to update feed entry'));
     }
   }
 
@@ -52,10 +45,7 @@ class FeedRepository {
     try {
       await apiClient.dio.delete('/feed/$id');
     } catch (e) {
-      if (e is DioException && e.response != null) {
-         throw Exception(e.response?.data['message'] ?? 'Failed to delete feed entry');
-      }
-      throw Exception('Failed to delete feed entry: $e');
+      throw Exception(ApiClient.formatErrorMessage(e, 'Failed to delete feed entry'));
     }
   }
 }
