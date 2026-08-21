@@ -1,33 +1,48 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/app_colors.dart';
 
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final customColors = Theme.of(context).extension<AppColorsExtension>()!;
+
     return Scaffold(
       body: ListView(
         padding: const EdgeInsets.all(AppTheme.spacingM),
         children: [
-          _buildListTile(context, Icons.medical_services, 'Medicine & Vaccines'),
-          _buildListTile(context, Icons.people, 'Workers'),
-          _buildListTile(context, Icons.assignment, 'Work Assignments'),
-          _buildListTile(context, Icons.work, 'Daily Work'),
-          _buildListTile(context, Icons.attach_money, 'Salary'),
-          _buildListTile(context, Icons.bar_chart, 'Reports'),
-          _buildListTile(context, Icons.settings, 'Settings'),
+          _buildListTile(context, Icons.medical_services, 'Medicine', customColors.medicine, customColors.medicineContainer),
+          _buildListTile(context, Icons.vaccines, 'Vaccines', customColors.vaccine, customColors.vaccineContainer),
+          _buildListTile(context, Icons.people, 'Workers', customColors.workers, customColors.workersContainer),
+          _buildListTile(context, Icons.assignment, 'Work Assignments', customColors.work, customColors.workContainer),
+          _buildListTile(context, Icons.work, 'Daily Work', customColors.work, customColors.workContainer),
+          _buildListTile(context, Icons.attach_money, 'Salary', customColors.salary, customColors.salaryContainer),
+          _buildListTile(context, Icons.bar_chart, 'Reports', customColors.reports, customColors.reportsContainer),
+          const Divider(height: AppTheme.spacingXl),
+          _buildListTile(context, Icons.settings, 'Settings', Theme.of(context).colorScheme.onSurfaceVariant, Theme.of(context).colorScheme.surfaceContainerHighest),
         ],
       ),
     );
   }
 
-  Widget _buildListTile(BuildContext context, IconData icon, String title) {
+  Widget _buildListTile(BuildContext context, IconData icon, String title, Color iconColor, Color bgColor) {
     return Card(
       margin: const EdgeInsets.only(bottom: AppTheme.spacingS),
       child: ListTile(
-        leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
-        title: Text(title),
+        leading: Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: bgColor,
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Icon(icon, color: iconColor),
+        ),
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
         trailing: const Icon(Icons.chevron_right),
         onTap: () {
           // Navigate to respective feature

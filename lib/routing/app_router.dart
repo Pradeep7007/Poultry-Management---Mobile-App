@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../core/storage/local_storage.dart';
 import 'scaffold_with_nav_bar.dart';
 
+import '../features/auth/application/auth_notifier.dart';
+import '../features/auth/domain/auth_state.dart';
+import '../features/auth/presentation/splash_screen.dart';
+import '../features/auth/presentation/login_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
 import '../features/batches/presentation/batches_screen.dart';
 import '../features/eggs/presentation/eggs_screen.dart';
@@ -12,18 +15,37 @@ import '../features/hens/presentation/hens_screen.dart';
 import '../features/more/presentation/more_screen.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
-  final localStorage = ref.watch(localStorageProvider);
+  final authState = ref.watch(authNotifierProvider);
 
   return GoRouter(
-    initialLocation: '/dashboard',
+    initialLocation: '/splash',
     redirect: (context, state) {
-      // Temporarily disabled auth requirement to see UI
-      return null;
+      final isAuthRoute = state.matchedLocation == '/login' || state.matchedLocation == '/splash';
+      
+      return authState.maybeWhen(
+        authenticated: (_) {
+          if (isAuthRoute) return '/dashboard';
+          return null;
+        },
+        unauthenticated: () {
+          if (!isAuthRoute) return '/login';
+          return null;
+        },
+        failure: (_) {
+          if (!isAuthRoute) return '/login';
+          return null;
+        },
+        orElse: () => null,
+      );
     },
     routes: [
       GoRoute(
+        path: '/splash',
+        builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
         path: '/login',
-        builder: (context, state) => const Scaffold(body: Center(child: Text('Login Page'))),
+        builder: (context, state) => const LoginScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
