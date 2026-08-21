@@ -8,6 +8,7 @@ import '../../../core/theme/theme_provider.dart';
 import '../application/dashboard_provider.dart';
 import '../domain/dashboard_model.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/smooth_circular_loader.dart';
 import '../../vaccines/application/vaccine_provider.dart';
 import '../../batches/application/batch_provider.dart';
 import '../application/statistics_provider.dart';
@@ -25,7 +26,7 @@ class DashboardScreen extends ConsumerWidget {
           onRefresh: () => ref.read(dashboardNotifierProvider.notifier).refresh(),
           child: dashboardState.when(
             data: (data) => _buildDashboard(context, ref, data),
-            loading: () => const Center(child: CircularProgressIndicator()),
+            loading: () => const SmoothCircularLoader(label: 'Loading dashboard analytics...'),
             error: (error, _) => _buildError(context, ref, error),
           ),
         ),

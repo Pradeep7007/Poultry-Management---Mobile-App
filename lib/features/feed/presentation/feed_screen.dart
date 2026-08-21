@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/smooth_circular_loader.dart';
 import '../application/feed_provider.dart';
 import '../domain/feed_model.dart';
 import '../../../core/utils/formatters.dart';
@@ -43,7 +44,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
         onRefresh: () => ref.read(feedNotifierProvider.notifier).refresh(),
         child: feedState.when(
           data: (entries) => _buildContent(entries),
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SmoothCircularLoader(label: 'Loading feed entries...'),
           error: (error, _) => SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: Container(
@@ -77,9 +78,10 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
   Widget _buildContent(List<FeedEntry> entries) {
     if (entries.isEmpty) {
       return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
         children: const [
-           SizedBox(height: 100),
-           Center(child: Text('No feed entries found')),
+          SizedBox(height: 100),
+          Center(child: Text('No feed entries found')),
         ],
       );
     }

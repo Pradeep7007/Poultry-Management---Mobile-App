@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/smooth_circular_loader.dart';
 import '../application/batch_provider.dart';
 import '../domain/batch_model.dart';
 
@@ -107,7 +108,7 @@ class _AddEditBatchScreenState extends ConsumerState<AddEditBatchScreen> {
         title: Text(isEditing ? 'Edit Batch' : 'Add Batch'),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const SmoothCircularLoader(label: 'Saving batch...')
           : SingleChildScrollView(
               padding: const EdgeInsets.all(AppTheme.spacingM),
               child: Form(

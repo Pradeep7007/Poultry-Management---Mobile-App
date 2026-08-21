@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/smooth_circular_loader.dart';
 import '../application/egg_provider.dart';
 import '../domain/egg_model.dart';
 import '../../../core/utils/formatters.dart';
@@ -43,7 +44,7 @@ class _EggsScreenState extends ConsumerState<EggsScreen> {
         onRefresh: () => ref.read(eggNotifierProvider.notifier).refresh(),
         child: eggsState.when(
           data: (entries) => _buildContent(entries),
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => const SmoothCircularLoader(label: 'Loading egg entries...'),
           error: (error, _) => SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: Container(
@@ -77,9 +78,10 @@ class _EggsScreenState extends ConsumerState<EggsScreen> {
   Widget _buildContent(List<EggEntry> entries) {
     if (entries.isEmpty) {
       return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
         children: const [
-           SizedBox(height: 100),
-           Center(child: Text('No egg entries found')),
+          SizedBox(height: 100),
+          Center(child: Text('No egg entries found')),
         ],
       );
     }
@@ -184,8 +186,6 @@ class _EggsScreenState extends ConsumerState<EggsScreen> {
   }
 
   void _showFilterDialog() {
-    // In a real app we'd fetch actual distinct batch names.
-    // We'll extract them from current state for now.
     final batchesState = ref.read(eggNotifierProvider).value ?? [];
     final batchNames = batchesState.map((e) => e.batchName).toSet().toList();
     batchNames.insert(0, 'All');

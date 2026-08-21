@@ -6,10 +6,12 @@ class ApiClient {
   final Dio dio;
   final LocalStorage localStorage;
 
+  static const String liveBaseUrl = 'https://pmspoultry-backend.vercel.app/api';
+
   ApiClient(this.dio, this.localStorage) {
-    dio.options.baseUrl = 'http://127.0.0.1:5000/api'; // IPv4 localhost endpoint
-    dio.options.connectTimeout = const Duration(seconds: 4);
-    dio.options.receiveTimeout = const Duration(seconds: 4);
+    dio.options.baseUrl = liveBaseUrl;
+    dio.options.connectTimeout = const Duration(seconds: 8);
+    dio.options.receiveTimeout = const Duration(seconds: 8);
 
     dio.interceptors.add(
       InterceptorsWrapper(
@@ -37,7 +39,7 @@ class ApiClient {
           e.type == DioExceptionType.sendTimeout ||
           e.type == DioExceptionType.receiveTimeout ||
           (e.message != null && e.message!.contains('XMLHttpRequest'))) {
-        return 'Network Connection Error: Cannot connect to backend at http://127.0.0.1:5000. Please verify the Node server is running.';
+        return 'Network Connection Error: Cannot reach server ($liveBaseUrl). Please check your internet connection.';
       }
       if (e.response?.data != null && e.response?.data is Map && e.response?.data['message'] != null) {
         return e.response?.data['message'].toString() ?? defaultAction;

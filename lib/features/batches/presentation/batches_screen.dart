@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/smooth_circular_loader.dart';
 import '../application/batch_provider.dart';
 import '../domain/batch_model.dart';
 import '../../../core/utils/formatters.dart';
@@ -74,7 +74,7 @@ class _BatchesScreenState extends ConsumerState<BatchesScreen> {
               onRefresh: () => ref.read(batchNotifierProvider.notifier).refresh(),
               child: batchesState.when(
                 data: (batches) => _buildList(batches),
-                loading: () => const Center(child: CircularProgressIndicator()),
+                loading: () => const SmoothCircularLoader(label: 'Loading batches...'),
                 error: (error, _) => SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   child: Container(
@@ -110,7 +110,13 @@ class _BatchesScreenState extends ConsumerState<BatchesScreen> {
 
   Widget _buildList(List<Batch> batches) {
     if (batches.isEmpty) {
-      return const Center(child: Text('No batches found'));
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: const [
+          SizedBox(height: 100),
+          Center(child: Text('No batches found')),
+        ],
+      );
     }
     return ListView.builder(
       padding: const EdgeInsets.all(AppTheme.spacingM),

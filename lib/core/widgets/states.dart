@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'smooth_circular_loader.dart';
 
 class EmptyState extends StatelessWidget {
   final String title;
@@ -61,13 +62,12 @@ class EmptyState extends StatelessWidget {
 }
 
 class LoadingWidget extends StatelessWidget {
-  const LoadingWidget({super.key});
+  final String? label;
+  const LoadingWidget({super.key, this.label});
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
-      child: CircularProgressIndicator(),
-    );
+    return SmoothCircularLoader(label: label);
   }
 }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/smooth_circular_loader.dart';
 import '../application/feed_provider.dart';
 import '../domain/feed_model.dart';
 import '../../batches/application/batch_provider.dart';
@@ -71,7 +72,7 @@ class _AddEditFeedScreenState extends ConsumerState<AddEditFeedScreen> {
     setState(() => _isLoading = true);
 
     final newEntry = FeedEntry(
-      id: widget.entry?.id ?? '', // ID generated in backend
+      id: widget.entry?.id ?? '',
       batchName: _selectedBatchName!,
       date: _date,
       feedWeight: double.parse(_weightController.text.trim()),
@@ -113,7 +114,7 @@ class _AddEditFeedScreenState extends ConsumerState<AddEditFeedScreen> {
         title: Text(isEditing ? 'Edit Feed Entry' : 'Add Feed Entry'),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const SmoothCircularLoader(label: 'Saving feed entry...')
           : SingleChildScrollView(
               padding: const EdgeInsets.all(AppTheme.spacingM),
               child: Form(
@@ -128,7 +129,6 @@ class _AddEditFeedScreenState extends ConsumerState<AddEditFeedScreen> {
                            return const Text('No active batches found. Please create a batch first.', style: TextStyle(color: Colors.red));
                         }
                         
-                        // Ensure selected batch is in list if editing
                         if (isEditing && !activeBatches.any((b) => b.name == _selectedBatchName)) {
                           _selectedBatchName = null; 
                         }
@@ -141,7 +141,7 @@ class _AddEditFeedScreenState extends ConsumerState<AddEditFeedScreen> {
                           validator: (val) => val == null ? 'Required' : null,
                         );
                       },
-                      loading: () => const CircularProgressIndicator(),
+                      loading: () => const SmoothCircularLoader(size: 24, strokeWidth: 2),
                       error: (err, _) => Text('Error loading batches: $err'),
                     ),
                     const SizedBox(height: AppTheme.spacingM),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/smooth_circular_loader.dart';
 import '../application/hen_provider.dart';
 import '../domain/hen_model.dart';
 import '../../batches/application/batch_provider.dart';
@@ -62,7 +63,7 @@ class _AddEditHenScreenState extends ConsumerState<AddEditHenScreen> {
     setState(() => _isLoading = true);
 
     final newEntry = HenDeath(
-      id: widget.entry?.id ?? '', // ID generated in backend
+      id: widget.entry?.id ?? '',
       batchName: _selectedBatchName!,
       date: _date,
       deadToday: int.parse(_deadController.text.trim()),
@@ -103,7 +104,7 @@ class _AddEditHenScreenState extends ConsumerState<AddEditHenScreen> {
         foregroundColor: Colors.white,
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const SmoothCircularLoader(label: 'Saving mortality record...')
           : SingleChildScrollView(
               padding: const EdgeInsets.all(AppTheme.spacingM),
               child: Form(
@@ -130,7 +131,7 @@ class _AddEditHenScreenState extends ConsumerState<AddEditHenScreen> {
                           validator: (val) => val == null ? 'Required' : null,
                         );
                       },
-                      loading: () => const CircularProgressIndicator(),
+                      loading: () => const SmoothCircularLoader(size: 24, strokeWidth: 2),
                       error: (err, _) => Text('Error loading batches: $err'),
                     ),
                     const SizedBox(height: AppTheme.spacingM),

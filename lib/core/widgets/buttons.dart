@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'smooth_circular_loader.dart';
 
 class PrimaryButton extends StatelessWidget {
   final String label;
@@ -16,20 +17,22 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loader = SmoothCircularLoader(
+      size: 18,
+      strokeWidth: 2.2,
+      color: Theme.of(context).colorScheme.onPrimary,
+    );
+
     if (icon != null) {
       return ElevatedButton.icon(
         onPressed: isLoading ? null : onPressed,
-        icon: isLoading 
-            ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-            : Icon(icon),
+        icon: isLoading ? loader : Icon(icon),
         label: Text(label),
       );
     }
     return ElevatedButton(
       onPressed: isLoading ? null : onPressed,
-      child: isLoading 
-          ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-          : Text(label),
+      child: isLoading ? loader : Text(label),
     );
   }
 }
@@ -50,20 +53,22 @@ class SecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final loader = SmoothCircularLoader(
+      size: 18,
+      strokeWidth: 2.2,
+      color: Theme.of(context).colorScheme.primary,
+    );
+
     if (icon != null) {
       return OutlinedButton.icon(
         onPressed: isLoading ? null : onPressed,
-        icon: isLoading 
-            ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-            : Icon(icon),
+        icon: isLoading ? loader : Icon(icon),
         label: Text(label),
       );
     }
     return OutlinedButton(
       onPressed: isLoading ? null : onPressed,
-      child: isLoading 
-          ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-          : Text(label),
+      child: isLoading ? loader : Text(label),
     );
   }
 }

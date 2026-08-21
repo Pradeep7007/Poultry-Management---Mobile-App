@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/smooth_circular_loader.dart';
 import '../application/egg_provider.dart';
 import '../domain/egg_model.dart';
 import '../../batches/application/batch_provider.dart';
@@ -72,14 +73,12 @@ class _AddEditEggScreenState extends ConsumerState<AddEditEggScreen> {
 
     setState(() => _isLoading = true);
     
-    // FORM VALIDATION LOGIC FOR AVAILABLE STOCK (CRITICAL LOGIC)
     try {
       final stats = ref.read(statisticsProvider);
       int eggsProducedToday = int.parse(_producedController.text.trim());
       int eggsSoldToday = int.parse(_soldController.text.trim());
       int damagedEggsToday = int.parse(_damagedController.text.trim());
       
-      // Calculate available stock excluding current entry if editing
       int currentStock = stats.availableEggStock;
       if (widget.entry != null) {
          currentStock = currentStock - widget.entry!.eggsProduced + widget.entry!.eggsSold + widget.entry!.damagedEggs;
@@ -96,14 +95,14 @@ class _AddEditEggScreenState extends ConsumerState<AddEditEggScreen> {
     }
 
     final newEntry = EggEntry(
-      id: widget.entry?.id ?? '', // ID generated in backend
+      id: widget.entry?.id ?? '',
       batchName: _selectedBatchName!,
       date: _date,
       eggsProduced: int.parse(_producedController.text.trim()),
       eggsSold: int.parse(_soldController.text.trim()),
       damagedEggs: int.parse(_damagedController.text.trim()),
       eggPrice: double.parse(_priceController.text.trim()),
-      profitPerEgg: widget.entry?.profitPerEgg ?? 0.0, // simplified for now
+      profitPerEgg: widget.entry?.profitPerEgg ?? 0.0,
       enteredBy: 'Admin',
     );
 
@@ -139,7 +138,7 @@ class _AddEditEggScreenState extends ConsumerState<AddEditEggScreen> {
         title: Text(isEditing ? 'Edit Egg Entry' : 'Add Egg Entry'),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const SmoothCircularLoader(label: 'Saving egg entry...')
           : SingleChildScrollView(
               padding: const EdgeInsets.all(AppTheme.spacingM),
               child: Form(
@@ -154,9 +153,8 @@ class _AddEditEggScreenState extends ConsumerState<AddEditEggScreen> {
                            return const Text('No active batches found. Please create a batch first.', style: TextStyle(color: Colors.red));
                         }
                         
-                        // Ensure selected batch is in list if editing
                         if (isEditing && !activeBatches.any((b) => b.name == _selectedBatchName)) {
-                          _selectedBatchName = null; // or fetch it
+                          _selectedBatchName = null;
                         }
 
                         return DropdownButtonFormField<String>(
@@ -167,7 +165,7 @@ class _AddEditEggScreenState extends ConsumerState<AddEditEggScreen> {
                           validator: (val) => val == null ? 'Required' : null,
                         );
                       },
-                      loading: () => const CircularProgressIndicator(),
+                      loading: () => const SmoothCircularLoader(size: 24, strokeWidth: 2),
                       error: (err, _) => Text('Error loading batches: $err'),
                     ),
                     const SizedBox(height: AppTheme.spacingM),
