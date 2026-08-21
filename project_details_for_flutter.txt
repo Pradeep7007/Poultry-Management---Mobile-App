@@ -1,0 +1,51 @@
+Poultry Stock Management System - Project Details for Flutter Conversion
+
+1. Project Overview
+This project is a comprehensive Poultry Stock Management System designed to manage and track various aspects of a poultry farm's operations. Currently built as a web application using the MERN stack (MongoDB, Express, React, Node.js), the goal is to convert the frontend to a mobile application using Flutter, interacting with the existing Node.js backend APIs.
+
+2. Current Technology Stack (Web App)
+- Frontend: React.js, React Router, React Query, Axios, Bootstrap, Chart.js, jsPDF, XLSX.
+- Backend: Node.js, Express.js.
+- Database: MongoDB (accessed via Mongoose).
+- Authentication: Handled on the client and server side (Login.jsx exists).
+
+3. Core Features & Modules (Screens to be built in Flutter)
+The mobile app will need to replicate the functionality of the following existing web pages:
+
+- Authentication:
+  - Login Screen (Authentication and session management).
+
+- Dashboard:
+  - Main Dashboard (Analytics, overview, statistics, charts using Chart.js in web, to be replicated using Flutter charting libraries).
+
+- Core Management Modules (CRUD Operations):
+  - Batch Creation/Management: Creating and managing flocks/batches of poultry.
+  - Egg Management: Tracking daily egg production, sizes, and potentially sales.
+  - Feed Management: Tracking feed inventory, daily consumption per batch, and restocking.
+  - Hen Management: Tracking live bird counts, culling, and recording hen mortality (HenDeath).
+  - Vaccine & Medicine Management: Tracking vaccination schedules, medicine administration, and inventory.
+
+- Worker/HR Management:
+  - Worker Management: Adding, updating, and removing farm workers.
+  - Worker Details: Detailed view of a specific worker's profile.
+  - Daily Work Entry & Assignments: Tracking tasks assigned to workers and daily logs.
+  - Salary Payment: Managing and recording salary disbursements for workers.
+
+4. Backend API Endpoints & Models
+The Flutter app will consume existing REST APIs. The backend models and corresponding routes are structured around these entities:
+- Models: Batch, DailyWorkEntry, EggEntry, FeedEntry, HenDeath, MedicineEntry, SalaryPayment, WorkAssignment, Worker.
+- Routes: /api/batch, /api/egg, /api/feed, /api/hen, /api/medicine, /api/worker.
+
+5. Key Flutter Implementation Requirements
+- State Management: Need a robust state management solution (e.g., Provider, Riverpod, or BLoC) to handle complex states replacing React Query.
+- Networking: Use `http` or `dio` package to interact with the Node.js backend.
+- UI/UX: Implement a responsive mobile-first design, possibly utilizing Material Design 3. Forms and data tables will need to be adapted for smaller screens.
+- Charting: Use packages like `fl_chart` to recreate the dashboard analytics.
+- Exporting: Functionality to generate PDF or Excel reports on mobile (replacing jsPDF/XLSX from web).
+- Theming: The web app appears to have a Dark Mode (referenced in other contexts), which should be implemented in Flutter.
+
+6. Next Steps for AI
+- Analyze the data structures for each model.
+- Map out the REST API responses to Dart models (Freezed/json_serializable).
+- Design the mobile navigation flow (e.g., Bottom Navigation Bar or Drawer) to access the different management modules.
+- Begin scaffolding the Flutter project and implementing the screens one by one, starting with Login and Dashboard.
